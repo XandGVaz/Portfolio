@@ -171,6 +171,7 @@ export const journeyDetails: Record<string, JourneyDetail> = {
       { value: '4', label: { pt: 'protocolos LPWAN comparados', en: 'LPWAN protocols compared' }, icon: 'antenna', part: 'nodes' },
       { value: 'FAPESP', label: { pt: 'bolsa de iniciação científica', en: 'undergraduate research grant' }, icon: 'graduation' },
       { value: 'AU915', label: { pt: 'faixa LoRaWAN brasileira', en: 'Brazilian LoRaWAN band' }, icon: 'wave', part: 'network' },
+      { value: 'Best Paper', label: { pt: 'IEEE SmartIoT 2026', en: 'IEEE SmartIoT 2026' }, icon: 'trophy', section: 'Best Paper Award at IEEE SmartIoT 2026' },
     ],
     architecture: true,
     sections: [
@@ -265,6 +266,52 @@ export const journeyDetails: Record<string, JourneyDetail> = {
             caption: {
               pt: 'Os nós de cada protocolo (mioty, LoRaWAN, NB-IoT e Sigfox) chegam aos seus network servers; a bridge traz todas as mensagens por MQTT para um único servidor de aplicação, com Kafka, PostgreSQL, API e interface, monitorado com Prometheus e Grafana.',
               en: "Each protocol's nodes (mioty, LoRaWAN, NB-IoT and Sigfox) reach their own network servers; the bridge brings every message over MQTT into a single application server with Kafka, PostgreSQL, an API and a user interface, monitored with Prometheus and Grafana.",
+            },
+          },
+        ],
+      },
+      {
+        title: { pt: 'Best Paper Award no IEEE SmartIoT 2026', en: 'Best Paper Award at IEEE SmartIoT 2026' },
+        anchor: 'best-paper',
+        period: { pt: '08/2026', en: '08/2026' },
+        body: {
+          pt: 'Sou coautor de “From Deployment to Operation: A Reproducible IoT Testbed for Smart-Building HVAC with OTA and Observability”, premiado com o Best Paper Award na 10ª IEEE International Conference on Smart Internet of Things (IEEE SmartIoT 2026), em Shenyang, China. O artigo apresenta um testbed IoT reprodutível para a climatização de edifícios inteligentes, com atualização OTA e observabilidade, da implantação à operação.',
+          en: 'I co-authored “From Deployment to Operation: A Reproducible IoT Testbed for Smart-Building HVAC with OTA and Observability”, which won the Best Paper Award at the 10th IEEE International Conference on Smart Internet of Things (IEEE SmartIoT 2026) in Shenyang, China. The paper presents a reproducible IoT testbed for smart-building HVAC, with OTA updates and observability, from deployment to operation.',
+        },
+        images: [
+          {
+            src: 'journey/lasdpc/07-best-paper-certificado.webp',
+            w: 1271,
+            h: 847,
+            tag: { pt: 'Certificado', en: 'Certificate' },
+            fit: 'contain',
+            title: { pt: 'O certificado', en: 'The certificate' },
+            caption: {
+              pt: 'Certificado do Best Paper Award da 10ª IEEE SmartIoT, concedido aos seis autores do artigo, entre eles o Prof. Dr. Júlio Cézar Estrella.',
+              en: 'Best Paper Award certificate from the 10th IEEE SmartIoT, presented to the paper’s six authors, including Prof. Júlio Cézar Estrella.',
+            },
+          },
+          {
+            src: 'journey/lasdpc/08-best-paper-equipe.webp',
+            w: 1600,
+            h: 1067,
+            tag: { pt: 'Equipe', en: 'Team' },
+            title: { pt: 'A equipe no laboratório', en: 'The team in the lab' },
+            caption: {
+              pt: 'A equipe reunida com o certificado do Best Paper no LaSDPC.',
+              en: 'The team together with the Best Paper certificate at LaSDPC.',
+            },
+          },
+          {
+            src: 'journey/lasdpc/09-best-paper-vitor.webp',
+            w: 1067,
+            h: 1600,
+            tag: { pt: 'Premiação', en: 'Awards' },
+            pos: 'center 40%',
+            title: { pt: 'Com o certificado do Best Paper', en: 'With the Best Paper certificate' },
+            caption: {
+              pt: 'Com a placa do Best Paper Award da IEEE SmartIoT 2026 no laboratório.',
+              en: 'Holding the IEEE SmartIoT 2026 Best Paper Award plaque in the lab.',
             },
           },
         ],
