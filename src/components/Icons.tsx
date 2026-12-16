@@ -259,3 +259,30 @@ export const StockIcon = ({ size = 22 }: P) => (
     <path d="m7.5 5.5 9 5" />
   </svg>
 )
+
+export const LpwanMonitorLogo = ({ size = 28 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="30" height="30" rx="7" stroke="currentColor" strokeWidth="2" />
+    <path d="M16 23.5v-7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    <circle cx="16" cy="14" r="2.4" fill="currentColor" />
+    <path d="M11 9.5a7 7 0 0 0 0 9M21 9.5a7 7 0 0 1 0 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path d="M7.5 6.5a11.5 11.5 0 0 0 0 15M24.5 6.5a11.5 11.5 0 0 1 0 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".6" />
+  </svg>
+)
+
+export const SuspensionBridgeIcon = ({ size = 28 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 21h28M9 7v19M23 7v19" />
+    <path d="M2 16q5-2 7-9 7 14 14 0 2 7 7 9" />
+    <path d="M16 14v7" strokeWidth="1.6" />
+  </svg>
+)
+
+export const SensorNodeIcon = ({ size = 28 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="12" width="14" height="14" rx="2.5" />
+    <circle cx="13" cy="19" r="2.5" />
+    <path d="M6 16H3M6 22H3M10 26v3M16 26v3M20 22h3" />
+    <path d="M20 7.5a5 5 0 0 1 4.5 4.5M20 3a9.5 9.5 0 0 1 9 9" />
+  </svg>
+)

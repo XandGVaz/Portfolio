@@ -24,6 +24,7 @@ export default function Header({ t, lang, theme, onToggleLang, onToggleTheme }: 
           <a href="#about">{t.nav.about}</a>
           <a href="#experience">{t.nav.experience}</a>
           <a href="#projects">{t.nav.projects}</a>
+          <a href="#opensource">{t.nav.openSource}</a>
           <a href="#skills">{t.nav.skills}</a>
           <a href="#contact">{t.nav.contact}</a>
         </nav>

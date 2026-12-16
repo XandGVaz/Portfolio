@@ -5,6 +5,7 @@ import Header from './components/Header.tsx'
 import Hero from './components/Hero.tsx'
 import About from './components/About.tsx'
 import Projects from './components/Projects.tsx'
+import OpenSource from './components/OpenSource.tsx'
 import ExperienceSection from './components/Experience.tsx'
 import Awards from './components/Awards.tsx'
 import Skills from './components/Skills.tsx'
@@ -65,6 +66,7 @@ export default function App() {
             <ExperienceSection t={t} lang={lang} />
             <Awards t={t} lang={lang} />
             <Projects t={t} lang={lang} />
+            <OpenSource t={t} lang={lang} />
             <Skills t={t} lang={lang} />
             <Contact t={t} lang={lang} />
           </>

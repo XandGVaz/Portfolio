@@ -23,7 +23,7 @@ interface Box {
 const PROTOCOLS = [
   { label: 'mioty', tone: 'var(--fc-boost)' },
   { label: 'LoRaWAN', tone: 'var(--fc-main)' },
-  { label: 'NB-IoT', tone: 'var(--fc-drogue)' },
+  { label: 'NB-IoT/CAT-M', tone: 'var(--fc-drogue)' },
   { label: 'Sigfox', tone: 'var(--fc-apogee)' },
 ] as const
 
@@ -56,7 +56,7 @@ const WIDE: Geo = {
     { id: 'network', x: 40, y: 344, w: 920, h: 100 },
   ],
   protoX: [160, 387, 613, 840],
-  node: { y: 486, w: 200, h: 86 },
+  node: { y: 486, w: 218, h: 86 },
   devices: [-56, 0, 56],
   dev: { cy: 520, w: 30, h: 20, antenna: 9, antennaDx: 8, ledDx: -7, led: 2.6 },
   netBottom: 444,
@@ -98,7 +98,7 @@ const NARROW: Geo = {
     { id: 'network', x: 16, y: 376, w: 368, h: 80 },
   ],
   protoX: [59, 153, 247, 341],
-  node: { y: 496, w: 86, h: 92 },
+  node: { y: 496, w: 90, h: 92 },
   devices: [-26, 0, 26],
   dev: { cy: 528, w: 19, h: 13, antenna: 7, antennaDx: 5, ledDx: -4.5, led: 1.9 },
   netBottom: 456,
@@ -415,7 +415,13 @@ export default function ArchFlow({ t, lang, part, onPart }: Props) {
                         </g>
                       )
                     })}
-                    <text className="arch-name" x={cx} y={b.sub ? b.y + b.h - 26 : b.y + b.h - 16} textAnchor="middle">
+                    <text
+                      className="arch-name"
+                      x={cx}
+                      y={b.sub ? b.y + b.h - 26 : b.y + b.h - 16}
+                      textAnchor="middle"
+                      style={narrow && b.name.length > 8 ? { fontSize: 11 } : undefined}
+                    >
                       {b.name}
                     </text>
                     {b.sub && (

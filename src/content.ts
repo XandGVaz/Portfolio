@@ -6,7 +6,7 @@ export type Area = 'embedded' | 'backend' | 'iot'
 export interface Project {
   id: string
   title: Localized
-  context: string
+  context: string | Localized
   short: Localized
   journey?: string
   period: string
@@ -14,8 +14,9 @@ export interface Project {
   stack: string[]
   summary: Localized
   highlights: Localized<string[]>
-  badge?: { icon: 'trophy' | 'target' | 'antenna' | 'growth' | 'speed'; title: Localized; detail: Localized }
+  badge?: { icon: 'trophy' | 'target' | 'antenna' | 'growth' | 'speed' | 'lpwan' | 'bridge' | 'sensor'; title: Localized; detail: Localized }
   repo?: string
+  site?: string
 }
 
 export type JourneyIcon = 'iot' | 'rocket' | 'cart' | 'chip'
@@ -40,7 +41,7 @@ export const profile = {
 
 export const ui = {
   pt: {
-    nav: { about: 'Sobre', projects: 'Projetos', experience: 'Jornada', skills: 'Tecnologias', contact: 'Contato' },
+    nav: { about: 'Sobre', projects: 'Projetos', openSource: 'Open Source', experience: 'Jornada', skills: 'Tecnologias', contact: 'Contato' },
     role: 'Engenharia de Computação · USP São Carlos',
     tagline: 'Do Hardware à Nuvem',
     pipelineAlt: 'Animação em estilo terminal: um sensor envia uma leitura de temperatura e umidade por rádio para a nuvem, que a passa por um broker de mensagens, a guarda num banco de dados e a entrega por HTTPS a um computador, que atualiza o painel.',
@@ -58,6 +59,11 @@ export const ui = {
     filters: { all: 'Todos', embedded: 'Embarcados', backend: 'Back-end & Dados', iot: 'IoT' },
     privateCode: 'Código privado',
     viewCode: 'Ver código',
+    viewMonitor: 'Acessar o monitor',
+    openSourceEyebrow: 'Comunidade',
+    openSourceTitle: ['Contribuições', 'Open Source'],
+    openSourceRepo: 'Repositório oficial',
+    openSourceStatus: { merged: 'Integrada ao projeto', open: 'Em avaliação' },
     aboutEyebrow: 'Formação & trajetória',
     aboutTitle: ['Sobre', 'Mim'],
     aboutFile: '~/sobre/vitor_vaz.md',
@@ -86,7 +92,7 @@ export const ui = {
     archPartsLabel: 'Camadas da arquitetura',
     archPlay: 'Reproduzir o fluxo',
     archPause: 'Pausar o fluxo',
-    archAlt: 'Diagrama animado da arquitetura do testbed, em camadas: nós mioty, LoRaWAN, NB-IoT e Sigfox enviam leituras aos network servers, que as passam por MQTT à bridge; a bridge as entrega por TCP ao servidor de aplicação, e a interface web as consulta por HTTP. O monitoramento acompanha o servidor de aplicação.',
+    archAlt: 'Diagrama animado da arquitetura do testbed, em camadas: nós mioty, LoRaWAN, NB-IoT/CAT-M e Sigfox enviam leituras aos network servers, que as passam por MQTT à bridge; a bridge as entrega por TCP ao servidor de aplicação, e a interface web as consulta por HTTP. O monitoramento acompanha o servidor de aplicação.',
     archDevices: 'Dispositivos {p}',
     archDevicesShort: 'dispositivos',
     statSeeArch: 'ver na arquitetura',
@@ -126,7 +132,7 @@ export const ui = {
     footer: 'Feito com React + TypeScript · hospedado no GitHub Pages',
   },
   en: {
-    nav: { about: 'About', projects: 'Projects', experience: 'Journey', skills: 'Skills', contact: 'Contact' },
+    nav: { about: 'About', projects: 'Projects', openSource: 'Open Source', experience: 'Journey', skills: 'Skills', contact: 'Contact' },
     role: 'Computer Engineering · University of São Paulo',
     tagline: 'From Hardware to the Cloud',
     pipelineAlt: 'Terminal-style animation: a sensor sends a temperature and humidity reading over radio to the cloud, which passes it through a message broker, stores it in a database and delivers it over HTTPS to a computer that updates its dashboard.',
@@ -144,6 +150,11 @@ export const ui = {
     filters: { all: 'All', embedded: 'Embedded', backend: 'Back-end & Data', iot: 'IoT' },
     privateCode: 'Private code',
     viewCode: 'View code',
+    viewMonitor: 'Open the monitor',
+    openSourceEyebrow: 'Community',
+    openSourceTitle: ['Open Source', 'Contributions'],
+    openSourceRepo: 'Official repository',
+    openSourceStatus: { merged: 'Part of the project', open: 'Under review' },
     aboutEyebrow: 'Education & background',
     aboutTitle: ['About', 'Me'],
     aboutFile: '~/about/vitor_vaz.md',
@@ -172,7 +183,7 @@ export const ui = {
     archPartsLabel: 'Architecture layers',
     archPlay: 'Play the flow',
     archPause: 'Pause the flow',
-    archAlt: 'Animated layered diagram of the testbed architecture: mioty, LoRaWAN, NB-IoT and Sigfox sensor devices send readings to the network servers, which pass them over MQTT to the bridge; the bridge delivers them over TCP to the application server, and the web interface queries them over HTTP. Monitoring watches the application server.',
+    archAlt: 'Animated layered diagram of the testbed architecture: mioty, LoRaWAN, NB-IoT/CAT-M and Sigfox sensor devices send readings to the network servers, which pass them over MQTT to the bridge; the bridge delivers them over TCP to the application server, and the web interface queries them over HTTP. Monitoring watches the application server.',
     archDevices: '{p} devices',
     archDevicesShort: 'devices',
     statSeeArch: 'see it in the architecture',
@@ -215,17 +226,25 @@ export const ui = {
 
 export type UI = (typeof ui)['pt']
 
+const LPWAN_MONITOR = 'http://andromeda.lasdpc.icmc.usp.br:8052/'
+
 export const projects: Project[] = [
   {
     id: 'iot-platform',
+    site: LPWAN_MONITOR,
+    badge: {
+      icon: 'lpwan',
+      title: { pt: 'Monitor em funcionamento', en: 'Monitor up and running' },
+      detail: { pt: 'LPWAN Monitor, no ar no servidor do LaSDPC', en: "LPWAN Monitor, live on LaSDPC's server" },
+    },
     title: {
       pt: 'Plataforma de Monitoramento IoT na Cafeicultura',
       en: 'IoT Monitoring Platform for Coffee Farming',
     },
-    context: 'LaSDPC — ICMC-USP',
+    context: 'LaSDPC',
     short: { pt: 'Monitoramento IoT', en: 'IoT Monitoring' },
     journey: 'lasdpc',
-    period: '06/2026 – 09/2026',
+    period: '06/2026 – 12/2026',
     areas: ['backend', 'iot'],
     stack: ['Java 21', 'Spring Boot', 'Swagger', 'Kafka', 'PostgreSQL', 'TimescaleDB', 'MQTT', 'JavaScript', 'Docker', 'Docker Compose', 'Prometheus'],
     summary: {
@@ -234,21 +253,21 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'Ingestão MQTT → Kafka → Postgres; um serviço de stream em Spring Boot persiste as leituras no TimescaleDB',
-        'API REST em Spring Boot com JWT, CRUDs e envio de downlinks para os dispositivos',
-        'Métricas no Prometheus e toda a stack orquestrada com Docker Compose',
+        'O problema: os sensores no campo enviam leituras o tempo todo, e elas não podem se perder quando o processamento atrasa.',
+        'A solução enfileira as leituras no Kafka, grava no TimescaleDB com um serviço em Spring Boot e as entrega por uma API REST com JWT.',
+        'Ganho: leituras e comandos aos dispositivos em uma só plataforma, com a operação acompanhada no Prometheus.',
       ],
       en: [
-        'MQTT → Kafka → Postgres ingestion; a Spring Boot stream service persists readings to TimescaleDB',
-        'Spring Boot REST API with JWT, CRUD endpoints and device downlinks',
-        'Prometheus metrics, with the whole stack orchestrated by Docker Compose',
+        'The problem: field sensors send readings all the time, and none can be lost when processing falls behind.',
+        'The solution queues readings in Kafka, stores them in TimescaleDB through a Spring Boot service and serves them over a REST API with JWT.',
+        'Gain: readings and device commands in a single platform, with operations tracked in Prometheus.',
       ],
     },
   },
   {
     id: 'ground-station',
     title: { pt: 'Flex Ground Station', en: 'Flex Ground Station' },
-    context: 'TOPUS — EESC-USP',
+    context: { pt: 'TOPUS Projetos Aeroespaciais', en: 'TOPUS Aerospace Projects' },
     short: { pt: 'Flex Ground Station', en: 'Flex Ground Station' },
     journey: 'topus',
     period: '05/2026 – 09/2026',
@@ -260,14 +279,14 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'PCB própria em KiCad integrando ESP32, rádio RFM95W, display OLED e bateria',
-        '5 tasks do FreeRTOS fixadas nos dois núcleos: travar a interface nunca derruba um pacote do foguete',
-        'Rádio ajustável em campo (RSSI/SNR) e protocolo JSON via serial com a interface visual',
+        'O problema: acompanhar foguetes em campo exige uma estação portátil que não perca pacotes durante o voo.',
+        'A solução reúne ESP32, rádio LoRa, display e bateria em uma PCB própria, com tasks do FreeRTOS que separam a recepção da interface.',
+        'Ganho: a telemetria continua chegando mesmo se a interface travar, e o rádio pode ser ajustado em campo, em tempo real.',
       ],
       en: [
-        'Custom KiCad PCB integrating ESP32, RFM95W radio, OLED display and battery',
-        '5 FreeRTOS tasks pinned across both cores: a UI stall never drops a rocket packet',
-        'Field-tunable radio (RSSI/SNR) and a JSON-over-serial protocol to the visual interface',
+        'The problem: following rockets in the field takes a portable station that does not drop packets during the flight.',
+        'The solution brings ESP32, LoRa radio, display and battery together on a custom PCB, with FreeRTOS tasks that keep reception apart from the interface.',
+        'Gain: telemetry keeps arriving even if the interface stalls, and the radio can be tuned in the field, in real time.',
       ],
     },
     badge: {
@@ -282,7 +301,7 @@ export const projects: Project[] = [
   {
     id: 'telemetry-dashboard',
     title: { pt: 'Painel de Telemetria em Tempo Real', en: 'Real-Time Telemetry Dashboard' },
-    context: 'TOPUS — EESC-USP',
+    context: { pt: 'TOPUS Projetos Aeroespaciais', en: 'TOPUS Aerospace Projects' },
     short: { pt: 'Painel de Telemetria', en: 'Telemetry Dashboard' },
     journey: 'topus',
     period: '09/2025 – 08/2026',
@@ -294,14 +313,14 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'Leitura serial → WebSocket com fan-out para vários clientes simultâneos',
-        'Gráficos em tempo real, visualização 3D da atitude do foguete e simulador de voo',
-        'Gravação em CSV e esquema de pacote tolerante a campos opcionais',
+        'O problema: os dados do foguete chegam em formato bruto a um único computador, o que dificulta acompanhar o voo.',
+        'A solução lê a estação pela serial e transmite os dados por WebSocket a uma interface em React, com gráficos ao vivo e a atitude em 3D.',
+        'Ganho: várias pessoas acompanham o voo ao mesmo tempo, e os dados ficam gravados para análise.',
       ],
       en: [
-        'Serial → WebSocket fan-out to multiple simultaneous clients',
-        "Live charts, 3D view of the rocket's attitude and a flight simulator",
-        'CSV recording and a packet schema tolerant to optional fields',
+        'The problem: rocket data arrives in raw form at a single computer, which makes the flight hard to follow.',
+        'The solution reads the station over serial and streams the data over WebSocket to a React interface, with live charts and 3D attitude.',
+        'Gain: several people follow the flight at the same time, and the data is recorded for analysis.',
       ],
     },
     badge: {
@@ -325,14 +344,14 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'Carrinho, pedidos, estoque, pontuação e comentários em arquitetura controllers → services → repositories',
-        'PIX via Mercado Pago com confirmação em tempo real por Server-Sent Events e cancelamento automático',
-        'Documentação OpenAPI gerada a partir dos esquemas Zod',
+        'O problema: os pagamentos da secretaria eram conferidos manualmente.',
+        'A solução integra o PIX do Mercado Pago a uma API em camadas, com confirmação em tempo real e cancelamento automático dos pedidos não pagos.',
+        'Ganho: fim da conferência manual e uma gestão mais simples de estoque, preços e pedidos pela equipe.',
       ],
       en: [
-        'Cart, orders, inventory, points and reviews in a controllers → services → repositories architecture',
-        'PIX via Mercado Pago with real-time confirmation over Server-Sent Events and automatic cancellation',
-        'OpenAPI docs generated from the Zod schemas',
+        "The problem: the student association's payments were checked by hand.",
+        "The solution connects Mercado Pago's PIX to a layered API, with real-time confirmation and automatic cancellation of unpaid orders.",
+        'Gain: no more manual checking, and simpler management of stock, prices and orders for the team.',
       ],
     },
     badge: {
@@ -346,38 +365,75 @@ export const projects: Project[] = [
     repo: 'https://github.com/SAEComp/site-saecomp-back-lojinha',
   },
   {
-    id: 'lpwan-bridge',
-    title: { pt: 'Bridge LPWAN ↔ Aplicação', en: 'LPWAN ↔ Application Bridge' },
-    context: 'LaSDPC — ICMC-USP',
-    short: { pt: 'Bridge LPWAN', en: 'LPWAN Bridge' },
+    id: 'lpwan-firmware',
+    title: { pt: 'Firmware LPWAN Multiprotocolo', en: 'Multiprotocol LPWAN Firmware' },
+    context: 'LaSDPC',
+    short: { pt: 'Firmware LPWAN', en: 'LPWAN Firmware' },
     journey: 'lasdpc',
-    period: '05/2026 – 09/2026',
-    areas: ['backend', 'iot'],
-    stack: ['Python', 'MQTT', 'Pydantic', 'Redis', 'Prometheus', 'Docker Compose'],
+    period: '01/2026 – 12/2026',
+    areas: ['embedded', 'iot'],
+    stack: ['ESP32', 'C++', 'FreeRTOS', 'PlatformIO', 'LoRaWAN', 'NB-IoT', 'CAT-M', 'MQTT'],
     summary: {
-      pt: 'Resolve a incompatibilidade entre as identidades de dispositivo do Network Server e as da aplicação.',
-      en: "Resolves the mismatch between the Network Server's and the application's device identities.",
+      pt: 'Firmware dos nós sensores da pesquisa, que enviam as leituras do campo por LoRaWAN, NB-IoT ou CAT-M.',
+      en: "Firmware for the research's sensor nodes, which send field readings over LoRaWAN, NB-IoT or CAT-M.",
     },
     highlights: {
       pt: [
-        'Bridge MQTT bidirecional que mapeia identidades DevEUI ↔ MAC no Redis',
-        'Validação de todas as mensagens com Pydantic',
-        'Métricas de operação expostas no Prometheus',
+        'O problema: comparar protocolos LPWAN exige nós equivalentes, mas cada rede usa rádio, conexão e bibliotecas próprias.',
+        'A solução reúne os três em um só projeto, com o protocolo escolhido na configuração e as mesmas tasks do FreeRTOS, sensores e formato binário de mensagens.',
+        'Ganho: a mesma base de código para todos os nós, com deep sleep para poupar bateria, consumo de energia medido a cada ciclo e intervalos ajustáveis à distância.',
       ],
       en: [
-        'Bidirectional MQTT bridge mapping DevEUI ↔ MAC identities in Redis',
-        'Every message validated with Pydantic',
-        'Operational metrics exposed to Prometheus',
+        'The problem: comparing LPWAN protocols takes equivalent nodes, but each network uses its own radio, connection and libraries.',
+        'The solution brings all three into one project, with the protocol chosen in the configuration and the same FreeRTOS tasks, sensors and binary message format.',
+        'Gain: the same codebase for every node, with deep sleep to save battery, energy use measured on each cycle and intervals that can be adjusted remotely.',
+      ],
+    },
+    badge: {
+      icon: 'sensor',
+      title: { pt: '3 protocolos em um só firmware', en: '3 protocols in a single firmware' },
+      detail: { pt: 'LoRaWAN, NB-IoT e CAT-M', en: 'LoRaWAN, NB-IoT and CAT-M' },
+    },
+  },
+  {
+    id: 'lpwan-bridge',
+    site: LPWAN_MONITOR,
+    badge: {
+      icon: 'bridge',
+      title: { pt: 'Bridge no ar', en: 'Bridge up and running' },
+      detail: { pt: 'ligando as redes LPWAN ao LPWAN Monitor', en: 'connecting the LPWAN networks to LPWAN Monitor' },
+    },
+    title: { pt: 'Bridge LPWAN', en: 'LPWAN Bridge' },
+    context: 'LaSDPC',
+    short: { pt: 'Bridge LPWAN', en: 'LPWAN Bridge' },
+    journey: 'lasdpc',
+    period: '05/2026 – 12/2026',
+    areas: ['backend', 'iot'],
+    stack: ['Python', 'MQTT', 'Pydantic', 'Redis', 'Prometheus', 'Docker Compose'],
+    summary: {
+      pt: 'Serviço que liga as redes LPWAN à aplicação nos dois sentidos, das leituras recebidas aos comandos enviados aos dispositivos.',
+      en: 'Service that links the LPWAN networks to the application in both directions, from incoming readings to commands sent to the devices.',
+    },
+    highlights: {
+      pt: [
+        'O problema: os dispositivos enviam bytes compactos, e cada rede os identifica e entrega à sua maneira, o que a aplicação não entende.',
+        'A solução decodifica os bytes recebidos e codifica os comandos enviados, normaliza os pacotes com Pydantic, mapeia as identidades no Redis e atribui a latência de cada protocolo.',
+        'Ganho: diferentes protocolos de comunicação IoT em uma mesma aplicação, além de mensagens menores, em bytes puros, e observabilidade para acompanhar e comparar a latência de cada protocolo.',
+      ],
+      en: [
+        'The problem: devices send compact bytes, and each network identifies and delivers them in its own way, which the application does not understand.',
+        'The solution decodes incoming bytes and encodes outgoing commands, normalizes packets with Pydantic, maps identities in Redis and assigns the latency of each protocol.',
+        'Gain: different IoT communication protocols in a single application, plus smaller messages, in raw bytes, and observability to track and compare the latency of each protocol.',
       ],
     },
   },
   {
     id: 'atlas',
     title: { pt: 'Computador de Voo — Foguete Atlas 3 km', en: 'Flight Computer — Atlas 3 km Rocket' },
-    context: 'TOPUS — EESC-USP',
+    context: { pt: 'TOPUS Projetos Aeroespaciais', en: 'TOPUS Aerospace Projects' },
     short: { pt: 'Computador de Voo', en: 'Flight Computer' },
     journey: 'topus',
-    period: '03/2026 – 09/2026',
+    period: '03/2026 – 10/2026',
     areas: ['embedded'],
     stack: ['ESP32', 'C++', 'FreeRTOS', 'CMake', 'KiCad', 'Kalman', 'Madgwick', 'LoRa', 'GNSS'],
     summary: {
@@ -386,14 +442,14 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'Pilha de PCBs modulares: telemetria LoRa, GNSS, microSD, IMU, barômetro e acionamento pirotécnico',
-        'Máquina de estados de voo em C++/FreeRTOS que retoma a fase de voo após um reboot em pleno ar',
-        'Filtros de Kalman (altitude/velocidade) e Madgwick (atitude) rodando em paralelo',
+        'O problema: uma falha ou um atraso do computador de bordo em pleno voo pode comprometer a abertura dos paraquedas.',
+        'A solução divide as tarefas entre os dois núcleos do ESP32 com FreeRTOS, estima o voo com filtros de Kalman e Madgwick e salva o estado em EEPROM.',
+        'Ganho: o sistema retoma a fase do voo após um reboot, e o apogeu calculado a bordo ficou a 2,0 m do medido pelo altímetro comercial.',
       ],
       en: [
-        'Modular PCB stack: LoRa telemetry, GNSS, microSD, IMU, barometer and pyrotechnic deployment',
-        'C++/FreeRTOS flight state machine that resumes the flight phase after an airborne reboot',
-        'Kalman (altitude/velocity) and Madgwick (attitude) filters running concurrently',
+        'The problem: a failure or delay in the onboard computer mid-flight can compromise parachute deployment.',
+        'The solution splits the work across both ESP32 cores with FreeRTOS, estimates the flight with Kalman and Madgwick filters and saves its state to EEPROM.',
+        'Gain: the system resumes the flight phase after a reboot, and the apogee computed on board was within 2.0 m of the commercial altimeter.',
       ],
     },
     badge: {
@@ -419,12 +475,14 @@ export const projects: Project[] = [
     },
     highlights: {
       pt: [
-        'Reduções SIMD nos laços e omp task para as agregações independentes',
-        'Granularidade da paralelização ajustada por etapa, evitando threads em laços finos',
+        'O problema: calcular estatísticas de 3 bilhões de notas em sequência é lento e deixa núcleos do processador ociosos.',
+        'A solução combina reduções SIMD nos laços e omp task nas agregações independentes, com a paralelização ajustada a cada etapa.',
+        'Ganho: processamento 2,9× mais rápido que o sequencial, sem gastar threads em laços pequenos demais para compensar.',
       ],
       en: [
-        'SIMD reductions in the loops and omp task for independent aggregations',
-        'Parallelization granularity tuned per stage, skipping threads on fine-grained loops',
+        'The problem: computing statistics over three billion grades sequentially is slow and leaves processor cores idle.',
+        'The solution combines SIMD reductions in the loops with omp task for independent aggregations, tuning parallelization at each stage.',
+        'Gain: processing 2.9× faster than sequential, without spending threads on loops too small to pay off.',
       ],
     },
     badge: {
@@ -438,6 +496,16 @@ export const projects: Project[] = [
   },
 ]
 
+// "MM/AAAA – MM/AAAA" vira "AAAAMM" do fim + "AAAAMM" do início
+const periodKey = (p: Project) =>
+  p.period
+    .split(' – ')
+    .reverse()
+    .map((d) => d.split('/').reverse().join(''))
+    .join('')
+
+export const projectsByDate = [...projects].sort((a, b) => periodKey(b).localeCompare(periodKey(a)))
+
 export const experience: Experience[] = [
   {
     role: { pt: 'Iniciação Científica', en: 'Undergraduate Research' },
@@ -448,14 +516,14 @@ export const experience: Experience[] = [
     period: { pt: '04/2025 – Atual', en: '04/2025 – Present' },
     points: {
       pt: [
-        'Plataforma em Java/Spring Boot que ingere, processa e armazena dados de dispositivos IoT em tempo real',
-        'API REST que expõe os dados e envia comandos aos dispositivos, com autenticação e monitoramento em produção',
-        'Bridge em Python que traduz e valida mensagens entre o Network Server e a aplicação',
+        'Firmware único em C++/FreeRTOS para nós LoRaWAN, NB-IoT e CAT-M, com economia de bateria e medição de energia',
+        'Bridge em Python que leva os diferentes protocolos à mesma aplicação, normaliza as mensagens e atribui a latência de cada um',
+        'LPWAN Monitor, em Spring Boot, Kafka e React, que armazena as leituras em tempo real e compara sinal, latência e energia',
       ],
       en: [
-        'Java/Spring Boot platform that ingests, processes and stores IoT device data in real time',
-        'REST API that exposes the data and sends commands to devices, with authentication and monitoring in production',
-        'Python bridge that translates and validates messages between the Network Server and the application',
+        'Single C++/FreeRTOS firmware for LoRaWAN, NB-IoT and CAT-M nodes, with battery saving and energy measurement',
+        'Python bridge that brings the different protocols into the same application, normalizes messages and assigns the latency of each one',
+        'LPWAN Monitor, built with Spring Boot, Kafka and React, which stores readings in real time and compares signal, latency and energy',
       ],
     },
   },
@@ -524,12 +592,12 @@ export const about = {
     pt: [
       'Moro em São Carlos (SP) e curso Engenharia de Computação na USP, um curso compartilhado entre a Escola de Engenharia de São Carlos (EESC) e o Instituto de Ciências Matemáticas e de Computação (ICMC). Desde 2024 participo de grupos de extensão: dirigi o departamento de embarcados da Zenith Aerospace, coordenei a aviônica da TOPUS e gerenciei o projeto da loja on-line da SAEComp.',
       'Na iniciação científica no LaSDPC, trabalho com redes LPWAN aplicadas à cafeicultura, do firmware e da PCB do nó sensor ao testbed de campo e à plataforma de dados que recebe as leituras. Também sou coautor de um artigo premiado com Best Paper no IEEE SmartIoT 2026.',
-      'No dia a dia, uso agentes de IA como ferramenta de trabalho, do diagnóstico de falhas à documentação, sempre revisando e integrando o que eles produzem.',
+      'No dia a dia, uso agentes de IA como parte do meu processo de engenharia. Trabalho em um ADE (Agentic Development Environment), onde coordeno vários agentes em paralelo, e uso skills para padronizar tarefas como revisão de código. Na orquestração, divido o problema em partes bem delimitadas, escolho o modelo adequado para cada uma e acompanho o custo. As decisões técnicas, a revisão e a integração continuam comigo.',
     ],
     en: [
       "I live in São Carlos, Brazil, and study Computer Engineering at the University of São Paulo, a program shared between the São Carlos School of Engineering (EESC) and the Institute of Mathematical and Computer Sciences (ICMC). Since 2024 I've been part of student engineering teams: I directed Zenith Aerospace's embedded department, coordinated TOPUS's avionics and managed SAEComp's online store project.",
       "In my undergraduate research at LaSDPC, I work on LPWAN networks for coffee farming, from the sensor node's firmware and PCB to the field testbed and the data platform that receives its readings. I'm also a co-author of a paper that won the Best Paper Award at IEEE SmartIoT 2026.",
-      'Day to day, I use AI agents as a working tool, from fault diagnosis to documentation, always reviewing and integrating what they produce.',
+      'Day to day, I use AI agents as part of my engineering process. I work in an ADE (Agentic Development Environment), where I coordinate several agents in parallel, and I use skills to standardize tasks such as code review. When orchestrating, I split the problem into well-bounded parts, choose the right model for each one and keep track of the cost. Technical decisions, review and integration stay with me.',
     ],
   } satisfies Localized<string[]>,
   minis: [
@@ -568,17 +636,23 @@ export const about = {
     {
       icon: 'iot',
       label: { pt: 'Pesquisador de IoT', en: 'IoT Researcher' },
-      highlight: true,
       detail: {
         pt: 'Iniciação científica com bolsa FAPESP no LaSDPC (ICMC-USP), comparando protocolos LPWAN para a cafeicultura de precisão. Coautor de um artigo premiado com Best Paper no IEEE SmartIoT 2026.',
         en: 'FAPESP-funded undergraduate research at LaSDPC (ICMC-USP), comparing LPWAN protocols for precision coffee farming. Co-author of a paper that won the Best Paper Award at IEEE SmartIoT 2026.',
+      },
+    },
+    {
+      icon: 'sparkles',
+      label: { pt: 'Open Source', en: 'Open Source' },
+      detail: {
+        pt: 'Contribuo com o Alethe, projeto aberto de agentes de IA para programação: ampliei os agentes compatíveis com a skill de orquestração e propus melhorias de terminal e interface para o ADE.',
+        en: 'I contribute to Alethe, an open project for AI coding agents: I expanded the agents supported by its orchestration skill and proposed terminal and interface improvements for the ADE.',
       },
     },
   ] as {
     icon: 'rocket' | 'firmware' | 'chip' | 'web' | 'sparkles' | 'iot'
     label: Localized
     detail: Localized
-    highlight?: true
   }[],
   background: [
     {
@@ -649,9 +723,21 @@ export const awards: Award[] = [
   },
 ]
 
-export type SkillIcon = 'code' | 'iot' | 'data' | 'front' | 'tools'
+export type SkillIcon = 'code' | 'iot' | 'data' | 'front' | 'tools' | 'ai'
 
-export const skills: { icon: SkillIcon; group: Localized; items: string[] }[] = [
+export type Skill = string | Localized
+export const skillKey = (s: Skill) => (typeof s === 'string' ? s : s.en)
+export const skillName = (s: Skill, lang: Lang) => (typeof s === 'string' ? s : s[lang])
+
+const ai = {
+  orchestration: { pt: 'Orquestração de agentes', en: 'Agent orchestration' },
+  skills: 'Agent Skills',
+  multiAgent: { pt: 'Multiagentes', en: 'Multi-agent' },
+  mcp: 'MCP',
+  cost: { pt: 'Controle de custo de LLMs', en: 'LLM cost control' },
+} satisfies Record<string, Skill>
+
+export const skills: { icon: SkillIcon; group: Localized; items: Skill[] }[] = [
   { icon: 'code', group: { pt: 'Linguagens', en: 'Languages' }, items: ['C', 'C++', 'Python', 'TypeScript', 'JavaScript', 'Java', 'SQL'] },
   {
     icon: 'iot',
@@ -669,6 +755,7 @@ export const skills: { icon: SkillIcon; group: Localized; items: string[] }[] = 
     group: { pt: 'DevOps & Ferramentas', en: 'DevOps & Tools' },
     items: ['Docker', 'Docker Compose', 'Prometheus', 'Git', 'Linux', 'CMake', 'Swagger'],
   },
+  { icon: 'ai', group: { pt: 'IA & Agentes', en: 'AI & Agents' }, items: Object.values(ai) },
 ]
 
 export interface Resume {
@@ -692,5 +779,200 @@ export const resumes: Resume[] = [
     id: 'embedded',
     label: { pt: 'Sistemas Embarcados', en: 'Embedded Systems' },
     files: { pt: 'cv/vitor-vaz-cv-embarcados.pdf', en: 'cv/vitor-vaz-resume-embedded.pdf' },
+  },
+]
+
+export interface Contribution {
+  pr: number
+  status: 'merged' | 'open'
+  title: Localized
+  points: Localized<string[]>
+}
+
+export interface OpenSourceRepo {
+  name: string
+  label: string
+  url: string
+  icon: 'agents' | 'desktop'
+  title: Localized
+  year: string
+  stack: string[]
+  ai: Skill[]
+  summary: Localized
+  contributions: Contribution[]
+}
+
+export const openSource: OpenSourceRepo[] = [
+  {
+    name: 'alethe-orchestrate-skill',
+    label: 'Alethe Orchestrate · Skill',
+    url: 'https://github.com/Kc1t/alethe-orchestrate-skill',
+    icon: 'agents',
+    title: { pt: 'Skill de orquestração de agentes', en: 'Agent orchestration skill' },
+    year: '2026',
+    stack: ['Python'],
+    ai: [ai.orchestration, ai.skills, ai.multiAgent, ai.cost],
+    summary: {
+      pt: 'Skill que ensina um agente de IA a liderar outros: ele divide a tarefa, entrega cada parte ao modelo mais adequado e relata o resultado e o custo. Nela, ampliei os agentes compatíveis, reforcei os limites de segurança e trabalhei na estimativa de gastos.',
+      en: 'Skill that teaches an AI agent to lead others: it splits the task, hands each part to the best-suited model and reports the result and the cost. I expanded the supported agents, tightened the safety limits and worked on spend estimates.',
+    },
+    contributions: [
+      {
+        pr: 21,
+        status: 'merged',
+        title: {
+          pt: 'Suporte a novos agentes, como OpenCode e Copilot',
+          en: 'Support for new agents, such as OpenCode and Copilot',
+        },
+        points: {
+          pt: [
+            'Identifiquei a limitação: só alguns agentes funcionavam bem, e conectar outros exigia configuração manual a cada uso.',
+            'A solução integra OpenCode e Copilot de forma nativa e permite conectar outros agentes com uma configuração reutilizável.',
+            'Ganho: mais liberdade para escolher o agente e o modelo de cada tarefa, com limites de segurança também para os novos agentes.',
+          ],
+          en: [
+            'I identified the limitation: only some agents worked well, and connecting others took manual setup on every use.',
+            'The solution supports OpenCode and Copilot natively and lets other agents be connected with a reusable setup.',
+            'Gain: more freedom to choose the agent and model for each task, with safety limits for the new agents too.',
+          ],
+        },
+      },
+      {
+        pr: 21,
+        status: 'merged',
+        title: {
+          pt: 'Worktrees para agentes sem isolamento nativo',
+          en: 'Worktrees for agents without native isolation',
+        },
+        points: {
+          pt: [
+            'Identifiquei o risco: agentes sem isolamento próprio podiam alterar arquivos fora da cópia de trabalho reservada a eles.',
+            'A solução estende o uso de worktrees a esses agentes, inclui os submódulos na cópia e compara o projeto original antes e depois da execução.',
+            'Ganho: vários agentes trabalham em paralelo no mesmo projeto, e qualquer alteração fora do lugar é sinalizada.',
+          ],
+          en: [
+            'I identified the risk: agents without isolation of their own could change files outside the working copy set aside for them.',
+            'The solution extends worktrees to these agents, includes submodules in the copy and compares the original project before and after each run.',
+            'Gain: several agents work in parallel on the same project, and any change made outside the right place is flagged.',
+          ],
+        },
+      },
+      {
+        pr: 21,
+        status: 'merged',
+        title: {
+          pt: 'Modo somente leitura para agentes que não o oferecem',
+          en: 'Read-only mode for agents that do not offer one',
+        },
+        points: {
+          pt: [
+            'Identifiquei a limitação: alguns agentes não têm um modo somente leitura confiável e podiam editar arquivos durante uma simples análise.',
+            'A solução executa essas tarefas em um worktree descartável e verifica, ao final, se algo foi alterado.',
+            'Ganho: mais agentes podem analisar e revisar código sem colocar o projeto original em risco.',
+          ],
+          en: [
+            'I identified the limitation: some agents have no reliable read-only mode and could edit files during a simple analysis.',
+            'The solution runs these tasks in a disposable worktree and checks at the end whether anything was changed.',
+            'Gain: more agents can analyze and review code without putting the original project at risk.',
+          ],
+        },
+      },
+      {
+        pr: 24,
+        status: 'open',
+        title: {
+          pt: 'Estimativa de custo nos relatórios de execução',
+          en: 'Cost estimates in run reports',
+        },
+        points: {
+          pt: [
+            'Identifiquei a lacuna: o relatório mostrava custo zero para agentes que não informam o próprio gasto.',
+            'A solução estima esse valor pelos preços oficiais e inclui o gasto do agente que coordena os demais.',
+            'Ganho: uma visão mais completa do custo de cada execução, com estimativas sempre separadas dos valores informados.',
+          ],
+          en: [
+            'I identified the gap: the report showed zero cost for agents that do not report their own spend.',
+            'The solution estimates that amount from official prices and includes the spend of the agent coordinating the others.',
+            'Gain: a fuller view of what each run costs, with estimates always kept apart from reported amounts.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    name: 'alethe-agents',
+    label: 'Alethe Agents · ADE',
+    url: 'https://github.com/Kc1t/alethe-agents',
+    icon: 'desktop',
+    title: { pt: 'Ambiente de desenvolvimento com agentes', en: 'Agentic development environment' },
+    year: '2026',
+    stack: ['TypeScript', 'React', 'Rust'],
+    ai: [ai.orchestration, ai.mcp, ai.skills, ai.multiAgent],
+    summary: {
+      pt: 'ADE (Agentic Development Environment) para desktop, onde Claude Code, Codex, Copilot e terminais trabalham lado a lado na mesma janela. Aqui meu foco é a experiência de uso: terminal mais ágil no Linux, editor visual de playbooks e melhor aproveitamento de telas grandes.',
+      en: 'Desktop ADE (Agentic Development Environment) where Claude Code, Codex, Copilot and terminals work side by side in one window. Here I focus on the user experience: a more responsive terminal on Linux, the visual playbook editor and better use of large screens.',
+    },
+    contributions: [
+      {
+        pr: 407,
+        status: 'open',
+        title: {
+          pt: 'Correção do atraso de digitação no terminal do Linux',
+          en: 'Fix for typing lag in the Linux terminal',
+        },
+        points: {
+          pt: [
+            'Encontrei a origem da lentidão: no Linux, desenhar o terminal exigia trabalho extra do computador a cada tecla.',
+            'A solução usa no Linux um modo de exibição mais leve, sem alterar o funcionamento no Windows.',
+            'Ganho: nos meus testes no Ubuntu, o texto voltou a aparecer na hora, tanto no terminal quanto nos agentes.',
+          ],
+          en: [
+            'I found the source of the slowdown: on Linux, drawing the terminal took extra work from the computer on every keystroke.',
+            'The solution uses a lighter display mode on Linux, with no change to how it works on Windows.',
+            'Gain: in my tests on Ubuntu, text went back to appearing instantly, in both the terminal and the agents.',
+          ],
+        },
+      },
+      {
+        pr: 395,
+        status: 'open',
+        title: {
+          pt: 'Editor visual de playbooks em dia com a skill',
+          en: 'Visual playbook editor in step with the skill',
+        },
+        points: {
+          pt: [
+            'Encontrei a origem da perda de dados: o editor não reconhecia opções mais novas da skill e as apagava ao salvar.',
+            'A solução atualiza a skill incluída no aplicativo e faz o editor preservar todas as configurações.',
+            'Ganho: playbooks editados visualmente sem perder ajustes, já com OpenCode e Copilot entre as opções.',
+          ],
+          en: [
+            'I found the source of the data loss: the editor did not recognize newer skill options and erased them on save.',
+            'The solution updates the skill bundled with the app and makes the editor preserve every setting.',
+            'Gain: playbooks can be edited visually without losing settings, with OpenCode and Copilot among the options.',
+          ],
+        },
+      },
+      {
+        pr: 396,
+        status: 'open',
+        title: {
+          pt: 'Janela de preferências maximizável',
+          en: 'Preferences window that can be maximized',
+        },
+        points: {
+          pt: [
+            'Identifiquei o incômodo: a janela tinha tamanho fixo e deixava o editor de playbooks apertado em telas grandes.',
+            'A solução permite maximizar a janela, que já abre ampliada no editor de playbooks.',
+            'Ganho: mais espaço para trabalhar em telas grandes, com o tamanho escolhido lembrado na próxima abertura.',
+          ],
+          en: [
+            'I identified the friction: the window had a fixed size and left the playbook editor cramped on large screens.',
+            'The solution lets the window be maximized, and it opens large on the playbook editor.',
+            'Gain: more room to work on large screens, with the chosen size remembered the next time it opens.',
+          ],
+        },
+      },
+    ],
   },
 ]

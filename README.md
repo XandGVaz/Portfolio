@@ -10,6 +10,9 @@ Todo o texto (PT e EN), projetos, experiências, prêmios e tecnologias ficam em
 array `projects`; o link do repositório (`repo`) é opcional — sem ele, o card mostra
 "Código privado".
 
+As contribuições open source ficam no array `openSource`. Quando um PR for mergeado, troque o
+`status` dele de `open` para `merged`.
+
 ## Deploy
 
 O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) faz o build e

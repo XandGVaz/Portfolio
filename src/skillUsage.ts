@@ -1,4 +1,4 @@
-import { experience, projects, type Experience, type Project } from './content.ts'
+import { experience, openSource, projects, skillKey, type Experience, type OpenSourceRepo, type Project } from './content.ts'
 import { journeyDetails } from './journey.ts'
 
 const ALIASES: Record<string, string[]> = {
@@ -25,12 +25,14 @@ function matches(skill: string, stack: string[]): boolean {
 export interface SkillUsage {
   projects: Project[]
   places: Experience[]
+  openSource: OpenSourceRepo[]
 }
 
 export function usageOf(skill: string): SkillUsage {
-  if (EVERYWHERE.has(skill)) return { projects: [...projects], places: [...experience] }
+  if (EVERYWHERE.has(skill)) return { projects: [...projects], places: [...experience], openSource: [...openSource] }
   return {
     projects: projects.filter((p) => matches(skill, p.stack)),
     places: experience.filter((e) => matches(skill, journeyDetails[e.slug]?.stack ?? [])),
+    openSource: openSource.filter((r) => matches(skill, [...r.ai.map(skillKey), ...r.stack])),
   }
 }

@@ -108,31 +108,31 @@ export const archParts: Record<ArchPart, { title: Localized; tech?: string; body
   overview: {
     title: { pt: 'Visão geral', en: 'Overview' },
     body: {
-      pt: 'Cada nó envia suas leituras pelo seu protocolo. Os network servers as recebem e as passam por MQTT à bridge, que as padroniza e entrega por TCP ao servidor de aplicação; ele as guarda, e a interface as consulta por HTTP. Escolha uma camada para ver como ela funciona.',
-      en: 'Each sensor device sends its readings over its own protocol. The network servers receive them and pass them over MQTT to the bridge, which normalizes them and delivers them over TCP to the application server; it stores them, and the interface queries them over HTTP. Pick a layer to see how it works.',
+      pt: 'Cada nó envia suas leituras pelo seu protocolo. As redes as recebem e as passam por MQTT à bridge, que decodifica e valida cada mensagem e a entrega ao Kafka do servidor de aplicação; ele as guarda, e a interface as consulta por HTTP. Escolha uma camada para ver como ela funciona.',
+      en: "Each node sends its readings over its own protocol. The networks receive them and pass them over MQTT to the bridge, which decodes and validates each message and delivers it to the Kafka broker on the application server; it stores them, and the interface queries them over HTTP. Pick a layer to see how it works.",
     },
   },
   nodes: {
     title: { pt: 'Nós sensores', en: 'Sensor devices' },
     body: {
-      pt: 'Cada protocolo comparado (mioty, LoRaWAN, NB-IoT e Sigfox) tem seus nós em campo. Nos de LoRaWAN e NB-IoT, com PCB que projetei, um ESP32 lê temperatura e umidade (DHT22), luz (LDR) e o consumo de energia (INA226), e o firmware em C++ com FreeRTOS separa leitura, envio e economia de bateria em tarefas.',
-      en: 'Each protocol under comparison (mioty, LoRaWAN, NB-IoT and Sigfox) has its own sensor devices in the field. On the LoRaWAN and NB-IoT devices, built on PCBs I designed, an ESP32 reads temperature and humidity (DHT22), light (LDR) and power draw (INA226), and the C++/FreeRTOS firmware splits reading, sending and battery saving into tasks.',
+      pt: 'Nos nós LoRaWAN, NB-IoT e CAT-M, com PCB que projetei, um ESP32 lê temperatura e umidade (DHT22), luz (LDR) e o próprio consumo de energia (INA226 ou INA228). Os três usam o mesmo firmware em C++ com FreeRTOS: o protocolo é escolhido na configuração, e sensores, formato das mensagens e economia de bateria são comuns, o que deixa a comparação mais justa.',
+      en: "On the LoRaWAN, NB-IoT and CAT-M nodes, built on PCBs I designed, an ESP32 reads temperature and humidity (DHT22), light (LDR) and its own power draw (INA226 or INA228). All three run the same C++/FreeRTOS firmware: the protocol is chosen in the configuration, while sensors, message format and battery saving are shared, which makes the comparison fairer.",
     },
   },
   network: {
     title: { pt: 'Network servers', en: 'Network servers' },
     tech: 'mioty Go · ChirpStack · TIM/Vivo · Sigfox Cloud',
     body: {
-      pt: 'Cada rede tem o seu: mioty Go para o mioty, o ChirpStack v4 (que implantei com Docker, na faixa AU915) para o LoRaWAN, a rede da operadora (TIM e Vivo) para o NB-IoT e a Sigfox Cloud para o Sigfox. Eles recebem os pacotes de rádio, identificam o dispositivo e passam a mensagem adiante por MQTT.',
-      en: 'Each network has its own: mioty Go for mioty, ChirpStack v4 (which I deployed with Docker, on the AU915 band) for LoRaWAN, the carrier network (TIM and Vivo) for NB-IoT and Sigfox Cloud for Sigfox. They receive the radio packets, identify the device and pass the message on over MQTT.',
+      pt: 'Cada rede tem o seu: o ChirpStack v4 (que implantei com Docker, na faixa AU915) para o LoRaWAN, a rede da operadora para o NB-IoT e o CAT-M, a Sigfox Cloud para o Sigfox e o mioty Go para o mioty. O ChirpStack identifica o dispositivo e passa a mensagem adiante por MQTT; pela operadora, o próprio nó fala MQTT com a bridge.',
+      en: "Each network has its own: ChirpStack v4 (which I deployed with Docker, on the AU915 band) for LoRaWAN, the carrier network for NB-IoT and CAT-M, Sigfox Cloud for Sigfox and mioty Go for mioty. ChirpStack identifies the device and passes the message on over MQTT; over the carrier network, the node itself speaks MQTT to the bridge.",
     },
   },
   bridge: {
     title: { pt: 'Bridge', en: 'Bridge' },
-    tech: 'MQTT (Mosquitto) · Python · Redis',
+    tech: 'Python · MQTT (Mosquitto) · Pydantic · Redis',
     body: {
-      pt: 'Liga as quatro redes à aplicação. As mensagens chegam num broker MQTT, e um serviço em Python que escrevi consulta no Redis o mapeamento entre o identificador do dispositivo em cada rede e o sensor cadastrado na aplicação, converte tudo para um formato único e entrega ao servidor de aplicação por TCP. A tradução funciona nos dois sentidos, e a aplicação não precisa conhecer os detalhes de cada rede.',
-      en: "Connects the four networks to the application. Messages arrive at an MQTT broker, and a Python service I wrote looks up in Redis the mapping between each network's device ID and the sensor registered in the application, converts everything to a single format and delivers it to the application server over TCP. The translation works both ways, and the application doesn't need to know the details of each network.",
+      pt: 'Coloca redes diferentes na mesma aplicação. O serviço em Python que escrevi decodifica os bytes enviados pelos nós, valida cada mensagem com Pydantic, associa no Redis a identidade LoRaWAN ao dispositivo cadastrado, atribui a latência do protocolo e entrega tudo em um formato único ao Kafka. No sentido inverso, codifica em bytes os comandos e ajustes enviados aos nós. Hoje atende LoRaWAN, NB-IoT e CAT-M; Sigfox e mioty estão previstos.',
+      en: "Brings different networks into the same application. The Python service I wrote decodes the bytes sent by the nodes, validates each message with Pydantic, maps the LoRaWAN identity to the registered device in Redis, assigns the protocol latency and delivers everything in a single format to Kafka. In the other direction, it encodes the commands and settings sent to the nodes into bytes. It currently serves LoRaWAN, NB-IoT and CAT-M; Sigfox and mioty are planned.",
     },
   },
   app: {
@@ -145,18 +145,18 @@ export const archParts: Record<ArchPart, { title: Localized; tech?: string; body
   },
   ui: {
     title: { pt: 'Interface web', en: 'Web interface' },
-    tech: 'Angular',
+    tech: 'React · TypeScript',
     body: {
-      pt: 'A interface, em Angular, consulta a API por HTTP e mostra as leituras de cada sensor e de cada protocolo. Por ela, os usuários também enviam comandos aos atuadores e atualizam os dispositivos; esses pedidos fazem o mesmo caminho no sentido inverso, da API até o campo.',
-      en: 'The Angular interface queries the API over HTTP and shows the readings for each sensor and each protocol. Users can also send commands to actuators and update the devices from it; these requests travel the same path in reverse, from the API down to the field.',
+      pt: 'O LPWAN Monitor, em React e TypeScript, mostra a qualidade do sinal (RSSI e SNR), a latência do protocolo e da bridge, o consumo de energia por ciclo e as medições de cada nó, com filtro por protocolo. Por ele também se cadastram ambientes no mapa, se escolhem os sensores de cada nó e se ajustam à distância os intervalos de envio e de sono.',
+      en: "LPWAN Monitor, built with React and TypeScript, shows signal quality (RSSI and SNR), protocol and bridge latency, energy use per cycle and the readings of each node, with a protocol filter. It is also where environments are placed on the map, the sensors of each node are chosen and the sending and sleep intervals are adjusted remotely.",
     },
   },
   monitoring: {
     title: { pt: 'Monitoramento', en: 'Monitoring' },
     tech: 'Prometheus · Grafana',
     body: {
-      pt: 'O Prometheus coleta periodicamente as métricas dos serviços do servidor de aplicação, e o Grafana as mostra em dashboards. Além de acompanhar a saúde do testbed, isso dá observabilidade sobre os próprios dados: quantas leituras chegam de cada protocolo, com que atraso e onde houve falhas de entrega.',
-      en: "Prometheus periodically scrapes metrics from the application server's services, and Grafana shows them in dashboards. Besides tracking the testbed's health, this gives observability over the data itself: how many readings arrive from each protocol, with what delay, and where deliveries failed.",
+      pt: 'O Prometheus coleta periodicamente as métricas das máquinas que hospedam o sistema, e o Grafana as mostra em dashboards, ao lado dos dados dos próprios nós: medidas, RSSI e SNR, mensagens enviadas e recebidas e consumo de energia.',
+      en: "Prometheus periodically scrapes metrics from the machines that host the system, and Grafana shows them in dashboards, next to the data from the nodes themselves: readings, RSSI and SNR, messages sent and received and energy use.",
     },
   },
 }
@@ -164,11 +164,11 @@ export const archParts: Record<ArchPart, { title: Localized; tech?: string; body
 export const journeyDetails: Record<string, JourneyDetail> = {
   lasdpc: {
     intro: {
-      pt: 'Iniciação científica com bolsa FAPESP no LaSDPC (ICMC-USP), orientada pelo Prof. Dr. Júlio Cézar Estrella, no projeto “Conectividade de Longo Alcance para Cafeicultura de Precisão”. A pesquisa compara quatro protocolos LPWAN (LoRaWAN, NB-IoT, Sigfox e mioty) em alcance, RSSI/SNR, entrega de pacotes, latência e consumo de energia.',
-      en: 'FAPESP-funded undergraduate research at LaSDPC, ICMC-USP, advised by Prof. Júlio Cézar Estrella, on “Long-Range Connectivity for Precision Coffee Farming”. It compares four LPWAN protocols (LoRaWAN, NB-IoT, Sigfox and mioty) in range, RSSI/SNR, packet delivery, latency and energy consumption.',
+      pt: 'Iniciação científica com bolsa FAPESP no LaSDPC (ICMC-USP), orientada pelo Prof. Dr. Júlio Cézar Estrella, no projeto “Conectividade de Longo Alcance para Cafeicultura de Precisão”. A pesquisa compara cinco protocolos LPWAN (LoRaWAN, NB-IoT, CAT-M, Sigfox e mioty) em alcance, RSSI/SNR, entrega de pacotes, latência e consumo de energia.',
+      en: 'FAPESP-funded undergraduate research at LaSDPC, ICMC-USP, advised by Prof. Júlio Cézar Estrella, on “Long-Range Connectivity for Precision Coffee Farming”. It compares five LPWAN protocols (LoRaWAN, NB-IoT, CAT-M, Sigfox and mioty) in range, RSSI/SNR, packet delivery, latency and energy consumption.',
     },
     stats: [
-      { value: '4', label: { pt: 'protocolos LPWAN comparados', en: 'LPWAN protocols compared' }, icon: 'antenna', part: 'nodes' },
+      { value: '5', label: { pt: 'protocolos LPWAN comparados', en: 'LPWAN protocols compared' }, icon: 'antenna', part: 'nodes' },
       { value: 'FAPESP', label: { pt: 'bolsa de iniciação científica', en: 'undergraduate research grant' }, icon: 'graduation' },
       { value: 'AU915', label: { pt: 'faixa LoRaWAN brasileira', en: 'Brazilian LoRaWAN band' }, icon: 'wave', part: 'network' },
       { value: 'Best Paper', label: { pt: 'IEEE SmartIoT 2026', en: 'IEEE SmartIoT 2026' }, icon: 'trophy', section: 'Best Paper Award at IEEE SmartIoT 2026' },
@@ -185,10 +185,10 @@ export const journeyDetails: Record<string, JourneyDetail> = {
       },
       {
         title: { pt: 'Nó sensor', en: 'Sensor node' },
-        period: { pt: '01/2026 – 09/2026', en: '01/2026 – 09/2026' },
+        period: { pt: '01/2026 – 12/2026', en: '01/2026 – 12/2026' },
         body: {
-          pt: 'Projetei a PCB do nó sensor no KiCad (sensores ambientais, monitoramento de energia e alimentação por bateria, numa caixa à prova de intempéries) e escrevi o firmware multitarefa em C++ com FreeRTOS, com gerenciamento de energia para prolongar a bateria.',
-          en: "I designed the sensor node's PCB in KiCad (environmental sensors, power monitoring and battery supply, in a weatherproof enclosure) and wrote its multitasking firmware in C++ with FreeRTOS, with power management to extend battery life.",
+          pt: 'Projetei no KiCad as PCBs dos nós sensores, com sensores ambientais, monitoramento de energia e alimentação por bateria, numa caixa à prova de intempéries. As versões LoRaWAN e NB-IoT/CAT-M têm o mesmo contorno, sensores e alimentação; muda o rádio.',
+          en: "I designed the sensor nodes' PCBs in KiCad, with environmental sensors, power monitoring and battery supply, in a weatherproof enclosure. The LoRaWAN and NB-IoT/CAT-M versions share the same outline, sensors and power supply; only the radio changes.",
         },
         images: [
           {
@@ -249,11 +249,33 @@ export const journeyDetails: Record<string, JourneyDetail> = {
         ],
       },
       {
-        title: { pt: 'Infraestrutura', en: 'Infrastructure' },
-        period: { pt: '05/2026 – 09/2026', en: '05/2026 – 09/2026' },
+        title: { pt: 'Firmware multiprotocolo', en: 'Multiprotocol firmware' },
+        period: { pt: '01/2026 – 12/2026', en: '01/2026 – 12/2026' },
         body: {
-          pt: 'Implantei um Network Server LoRaWAN (ChirpStack v4, AU915) com Docker para o gateway do laboratório. Escrevi uma bridge em Python que o conecta ao broker MQTT da aplicação, traduzindo identidades de dispositivo e formatos de mensagem entre os dois sistemas. Também construí o servidor de aplicação que ingere, armazena e serve os dados, com Kafka, PostgreSQL/TimescaleDB e uma API REST em Spring Boot, monitorado com Prometheus.',
-          en: "I deployed a LoRaWAN Network Server (ChirpStack v4, AU915) with Docker for the lab's gateway. I wrote a Python bridge that connects it to the application's MQTT broker, translating device identities and message formats between the two systems. I also built the application server that ingests, stores and serves the data, with Kafka, PostgreSQL/TimescaleDB and a Spring Boot REST API, monitored with Prometheus.",
+          pt: 'Escrevi em C++ com FreeRTOS um único firmware para LoRaWAN, NB-IoT e CAT-M: o protocolo é escolhido na configuração, e sensores, formato das mensagens e ciclo de envio são os mesmos. Entre os envios, o nó entra em deep sleep para poupar bateria; a cada ciclo, mede a energia gasta, e os intervalos podem ser ajustados à distância pelo monitor.',
+          en: 'I wrote a single C++/FreeRTOS firmware for LoRaWAN, NB-IoT and CAT-M: the protocol is chosen in the configuration, while sensors, message format and sending cycle stay the same. Between transmissions the node goes into deep sleep to save battery; on each cycle it measures the energy used, and the intervals can be adjusted remotely from the monitor.',
+        },
+        images: [
+          {
+            src: 'journey/lasdpc/10-arquitetura-firmware-lpwan.webp',
+            w: 1600,
+            h: 1244,
+            tag: { pt: 'Firmware · FreeRTOS', en: 'Firmware · FreeRTOS' },
+            fit: 'diagram',
+            title: { pt: 'Arquitetura do firmware LPWAN', en: 'LPWAN firmware architecture' },
+            caption: {
+              pt: 'Fluxo de dados simplificado do firmware, do relatório científico da FAPESP. As leituras passam por filas até o envio, e os comandos recebidos pelo rádio fazem o caminho inverso até os atuadores; o gerenciador do dispositivo coordena envio, energia, rádio e deep sleep. As regiões tracejadas agrupam as tarefas pelo núcleo do ESP32.',
+              en: 'Simplified data flow of the firmware, from the FAPESP scientific report. Readings go through queues until they are sent, and commands received over the radio travel the opposite way to the actuators; the device manager coordinates sending, energy, radio and deep sleep. Dashed regions group the tasks by ESP32 core.',
+            },
+          },
+        ],
+      },
+      {
+        title: { pt: 'Network server e bridge', en: 'Network server and bridge' },
+        period: { pt: '05/2026 – 12/2026', en: '05/2026 – 12/2026' },
+        body: {
+          pt: 'Implantei um Network Server LoRaWAN (ChirpStack v4, AU915) com Docker para o gateway do laboratório e escrevi a Bridge LPWAN, em Python, que leva LoRaWAN, NB-IoT e CAT-M para a mesma aplicação. Ela decodifica os bytes enviados pelos nós, normaliza e valida as mensagens e atribui a latência de cada protocolo; no sentido inverso, codifica os comandos. As mensagens viajam em bytes puros, menores, e a aplicação não precisa conhecer os detalhes de cada rede.',
+          en: "I deployed a LoRaWAN Network Server (ChirpStack v4, AU915) with Docker for the lab's gateway and wrote the LPWAN Bridge, in Python, which brings LoRaWAN, NB-IoT and CAT-M into the same application. It decodes the bytes sent by the nodes, normalizes and validates the messages and assigns the latency of each protocol; in the other direction, it encodes the commands. Messages travel as smaller, raw bytes, and the application doesn't need to know the details of each network.",
         },
         images: [
           {
@@ -269,6 +291,14 @@ export const journeyDetails: Record<string, JourneyDetail> = {
             },
           },
         ],
+      },
+      {
+        title: { pt: 'LPWAN Monitor', en: 'LPWAN Monitor' },
+        period: { pt: '06/2026 – 12/2026', en: '06/2026 – 12/2026' },
+        body: {
+          pt: 'Construí a plataforma que recebe, guarda e mostra os dados dos nós, em funcionamento no servidor do laboratório. As leituras entram pelo Kafka, são gravadas no PostgreSQL/TimescaleDB e servidas por uma API REST em Spring Boot. O painel, em React, compara sinal, latência e consumo de energia por dispositivo e por protocolo, e permite ajustar os nós à distância e gerar a configuração do firmware.',
+          en: "I built the platform that receives, stores and shows the data from the nodes, running on the lab's server. Readings come in through Kafka, are stored in PostgreSQL/TimescaleDB and served by a Spring Boot REST API. The React dashboard compares signal, latency and energy use by device and by protocol, and lets users adjust the nodes remotely and generate the firmware configuration.",
+        },
       },
       {
         title: { pt: 'Best Paper Award no IEEE SmartIoT 2026', en: 'Best Paper Award at IEEE SmartIoT 2026' },
@@ -317,7 +347,7 @@ export const journeyDetails: Record<string, JourneyDetail> = {
         ],
       },
     ],
-    stack: ['ESP32', 'C/C++', 'FreeRTOS', 'PlatformIO', 'LoRaWAN', 'ChirpStack', 'MQTT', 'KiCad', 'Python', 'Redis', 'Kafka', 'Spring Boot', 'Swagger', 'JavaScript', 'PostgreSQL/TimescaleDB', 'Docker', 'Docker Compose'],
+    stack: ['ESP32', 'C/C++', 'FreeRTOS', 'PlatformIO', 'LoRaWAN', 'NB-IoT', 'CAT-M', 'ChirpStack', 'MQTT', 'KiCad', 'Python', 'Pydantic', 'Redis', 'Kafka', 'Spring Boot', 'Swagger', 'React', 'TypeScript', 'PostgreSQL/TimescaleDB', 'Prometheus', 'Grafana', 'Docker', 'Docker Compose'],
   },
 
   topus: {

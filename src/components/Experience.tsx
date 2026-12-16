@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { experience, projects, type JourneyIcon, type Lang, type Project, type UI } from '../content.ts'
+import { experience, projectsByDate, type JourneyIcon, type Lang, type Project, type UI } from '../content.ts'
 import {
   AntennaIcon,
   ArrowIcon,
@@ -8,8 +8,11 @@ import {
   CodeIcon,
   GrowthIcon,
   IoTIcon,
+  LpwanMonitorLogo,
   RocketIcon,
+  SensorNodeIcon,
   SpeedIcon,
+  SuspensionBridgeIcon,
   TargetIcon,
   TrophyIcon,
 } from './Icons.tsx'
@@ -28,10 +31,13 @@ const PROJECT_ICONS = {
   antenna: AntennaIcon,
   growth: GrowthIcon,
   speed: SpeedIcon,
+  lpwan: LpwanMonitorLogo,
+  bridge: SuspensionBridgeIcon,
+  sensor: SensorNodeIcon,
 }
 
 const projectsOf = (slug: string): Project[] =>
-  projects.filter((p) => p.journey === slug).sort((a, b) => Number(!!b.badge) - Number(!!a.badge))
+  projectsByDate.filter((p) => p.journey === slug)
 
 function ProjectRow({ children }: { children: ReactNode }) {
   const row = useRef<HTMLUListElement>(null)

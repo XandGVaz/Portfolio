@@ -75,7 +75,7 @@ export default function About({ t, lang }: { t: UI; lang: Lang }) {
                     <li key={m.icon}>
                       <button
                         type="button"
-                        className={`${m.highlight ? 'about-tag' : 'about-chip'} ${on ? 'is-on' : ''}`}
+                        className={`about-chip ${on ? 'is-on' : ''}`}
                         aria-expanded={on}
                         aria-controls="mini-detail"
                         onClick={() => setMini(on ? null : m.icon)}
