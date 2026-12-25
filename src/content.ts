@@ -645,8 +645,8 @@ export const about = {
       icon: 'sparkles',
       label: { pt: 'Open Source', en: 'Open Source' },
       detail: {
-        pt: 'Contribuo com o Alethe, projeto aberto de agentes de IA para programação: ampliei os agentes compatíveis com a skill de orquestração e propus melhorias de terminal e interface para o ADE.',
-        en: 'I contribute to Alethe, an open project for AI coding agents: I expanded the agents supported by its orchestration skill and proposed terminal and interface improvements for the ADE.',
+        pt: 'Contribuo com o Alethe, projeto aberto de agentes de IA para programação: ampliei os agentes compatíveis com a skill de orquestração e tive melhorias de terminal, interface e integração com o OpenCode aceitas no ADE.',
+        en: 'I contribute to Alethe, an open project for AI coding agents: I expanded the agents supported by its orchestration skill and had terminal, interface and OpenCode integration improvements accepted into the ADE.',
       },
     },
   ] as {
@@ -909,13 +909,13 @@ export const openSource: OpenSourceRepo[] = [
     stack: ['TypeScript', 'React', 'Rust'],
     ai: [ai.orchestration, ai.mcp, ai.skills, ai.multiAgent],
     summary: {
-      pt: 'ADE (Agentic Development Environment) para desktop, onde Claude Code, Codex, Copilot e terminais trabalham lado a lado na mesma janela. Aqui meu foco é a experiência de uso: terminal mais ágil no Linux, editor visual de playbooks e melhor aproveitamento de telas grandes.',
-      en: 'Desktop ADE (Agentic Development Environment) where Claude Code, Codex, Copilot and terminals work side by side in one window. Here I focus on the user experience: a more responsive terminal on Linux, the visual playbook editor and better use of large screens.',
+      pt: 'ADE (Agentic Development Environment) para desktop, onde Claude Code, Codex, Copilot e terminais trabalham lado a lado na mesma janela. Aqui meu foco é a experiência de uso e a integração com o OpenCode: terminal mais ágil no Linux, melhor aproveitamento de telas grandes, limites de uso do OpenCode Go e editor visual de playbooks.',
+      en: 'Desktop ADE (Agentic Development Environment) where Claude Code, Codex, Copilot and terminals work side by side in one window. Here I focus on the user experience and the OpenCode integration: a more responsive terminal on Linux, better use of large screens, OpenCode Go usage limits and the visual playbook editor.',
     },
     contributions: [
       {
         pr: 407,
-        status: 'open',
+        status: 'merged',
         title: {
           pt: 'Correção do atraso de digitação no terminal do Linux',
           en: 'Fix for typing lag in the Linux terminal',
@@ -930,6 +930,66 @@ export const openSource: OpenSourceRepo[] = [
             'I found the source of the slowdown: on Linux, drawing the terminal took extra work from the computer on every keystroke.',
             'The solution uses a lighter display mode on Linux, with no change to how it works on Windows.',
             'Gain: in my tests on Ubuntu, text went back to appearing instantly, in both the terminal and the agents.',
+          ],
+        },
+      },
+      {
+        pr: 396,
+        status: 'merged',
+        title: {
+          pt: 'Janela de preferências maximizável',
+          en: 'Preferences window that can be maximized',
+        },
+        points: {
+          pt: [
+            'Identifiquei o incômodo: a janela tinha tamanho fixo e deixava o editor de playbooks apertado em telas grandes.',
+            'A solução permite maximizar a janela, que já abre ampliada no editor de playbooks.',
+            'Ganho: mais espaço para trabalhar em telas grandes, com o tamanho escolhido lembrado na próxima abertura.',
+          ],
+          en: [
+            'I identified the friction: the window had a fixed size and left the playbook editor cramped on large screens.',
+            'The solution lets the window be maximized, and it opens large on the playbook editor.',
+            'Gain: more room to work on large screens, with the chosen size remembered the next time it opens.',
+          ],
+        },
+      },
+      {
+        pr: 427,
+        status: 'merged',
+        title: {
+          pt: 'Limites de uso do OpenCode Go no painel',
+          en: 'OpenCode Go usage limits on the dashboard',
+        },
+        points: {
+          pt: [
+            'Identifiquei a lacuna: o aplicativo mostrava o consumo de outros agentes, mas não o do OpenCode Go.',
+            'A solução lê os limites que o próprio OpenCode expõe localmente, sem gastar tokens, e os exibe nas janelas de 5 horas, semana e mês.',
+            'Ganho: o uso do OpenCode Go fica visível ao lado dos demais, com instruções claras quando falta login ou assinatura.',
+          ],
+          en: [
+            'I identified the gap: the app showed usage for other agents, but not for OpenCode Go.',
+            'The solution reads the limits OpenCode exposes locally, at no token cost, and shows them over 5-hour, weekly and monthly windows.',
+            'Gain: OpenCode Go usage sits next to the other providers, with clear steps when sign-in or a subscription is missing.',
+          ],
+        },
+      },
+      {
+        pr: 428,
+        status: 'merged',
+        title: {
+          pt: 'Integração do OpenCode 2.x com o ADE',
+          en: 'OpenCode 2.x integration with the ADE',
+        },
+        points: {
+          pt: [
+            'Encontrei a origem da falha: no OpenCode 2.x, o plugin de integração não carregava e, mesmo carregado, não conseguia se comunicar com o Alethe.',
+            'A solução adapta o plugin ao novo formato do OpenCode e entrega a ele o endereço e o token de acesso em cada terminal.',
+            'Ganho: o Alethe volta a saber quando o OpenCode está trabalhando ou ocioso, sem afetar a sessão se o aplicativo estiver fechado.',
+          ],
+          en: [
+            'I found the source of the failure: in OpenCode 2.x, the integration plugin did not load and, even when loaded, could not reach Alethe.',
+            "The solution adapts the plugin to OpenCode's new format and passes it the endpoint and access token in every terminal.",
+            'Gain: Alethe once again knows when OpenCode is working or idle, without breaking the session if the app is closed.',
           ],
         },
       },
@@ -950,26 +1010,6 @@ export const openSource: OpenSourceRepo[] = [
             'I found the source of the data loss: the editor did not recognize newer skill options and erased them on save.',
             'The solution updates the skill bundled with the app and makes the editor preserve every setting.',
             'Gain: playbooks can be edited visually without losing settings, with OpenCode and Copilot among the options.',
-          ],
-        },
-      },
-      {
-        pr: 396,
-        status: 'open',
-        title: {
-          pt: 'Janela de preferências maximizável',
-          en: 'Preferences window that can be maximized',
-        },
-        points: {
-          pt: [
-            'Identifiquei o incômodo: a janela tinha tamanho fixo e deixava o editor de playbooks apertado em telas grandes.',
-            'A solução permite maximizar a janela, que já abre ampliada no editor de playbooks.',
-            'Ganho: mais espaço para trabalhar em telas grandes, com o tamanho escolhido lembrado na próxima abertura.',
-          ],
-          en: [
-            'I identified the friction: the window had a fixed size and left the playbook editor cramped on large screens.',
-            'The solution lets the window be maximized, and it opens large on the playbook editor.',
-            'Gain: more room to work on large screens, with the chosen size remembered the next time it opens.',
           ],
         },
       },
